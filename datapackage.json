@@ -1,0 +1,348 @@
+{
+  "name": "chess-ratings",
+  "title": "FIDE Chess Ratings: Players by Country and Top 100",
+  "description": "India has more FIDE-rated chess players than any other country, about 59,000, ahead of Russia's 44,000, though Russia has the most grandmasters; only 1 rated player in 9 is a woman. Rated and active players, women, titled players and average rating for every chess federation, plus the top 100 open and women's lists, from FIDE's monthly standard rating list.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "FIDE ratings",
+    "chess players by country",
+    "chess grandmasters by country",
+    "top chess players",
+    "women in chess",
+    "FIDE rating list",
+    "chess federations",
+    "India chess",
+    "Magnus Carlsen rating",
+    "Elo rating"
+  ],
+  "licenses": [
+    {
+      "name": "other-at",
+      "title": "No licence stated. Factual aggregates of FIDE's public standard rating list; credit FIDE (International Chess Federation).",
+      "path": "https://ratings.fide.com/download_lists.phtml"
+    }
+  ],
+  "sources": [
+    {
+      "title": "FIDE, standard rating list (TXT, zipped), monthly",
+      "path": "https://ratings.fide.com/download/standard_rating_list.zip"
+    },
+    {
+      "title": "FIDE, rating list downloads",
+      "path": "https://ratings.fide.com/download_lists.phtml"
+    },
+    {
+      "title": "DataHub, country codes (for federation names)",
+      "path": "https://datahub.io/core/country-codes"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 45,
+    "gate": {
+      "resources": {
+        "federations": {
+          "key": [
+            "federation"
+          ],
+          "minRows": 180
+        },
+        "top-100-open": {
+          "key": [
+            "rank"
+          ],
+          "minRows": 100
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "federations",
+      "path": "data/federations.csv",
+      "title": "Players by federation, latest list",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "string",
+            "description": "Month of the FIDE list (YYYY-MM)."
+          },
+          {
+            "name": "federation",
+            "type": "string",
+            "description": "FIDE federation code (mostly the IOC country code)."
+          },
+          {
+            "name": "federation_name",
+            "type": "string",
+            "description": "Federation name."
+          },
+          {
+            "name": "players",
+            "type": "integer",
+            "description": "Players on the standard rating list."
+          },
+          {
+            "name": "active_players",
+            "type": "integer",
+            "description": "Players FIDE counts as active (a rated game in the past year)."
+          },
+          {
+            "name": "women",
+            "type": "integer",
+            "description": "Women players."
+          },
+          {
+            "name": "grandmasters",
+            "type": "integer",
+            "description": "Players holding the Grandmaster title."
+          },
+          {
+            "name": "international_masters",
+            "type": "integer",
+            "description": "Players holding the International Master title."
+          },
+          {
+            "name": "woman_grandmasters",
+            "type": "integer",
+            "description": "Players holding the Woman Grandmaster title."
+          },
+          {
+            "name": "mean_rating_active",
+            "type": "integer",
+            "description": "Average standard rating of active players."
+          },
+          {
+            "name": "top_rating",
+            "type": "integer",
+            "description": "Highest standard rating among active players."
+          }
+        ],
+        "primaryKey": [
+          "federation"
+        ]
+      }
+    },
+    {
+      "name": "federations-history",
+      "path": "data/federations-history.csv",
+      "title": "Players by federation, every list since December 2026",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "string",
+            "description": "Month of the FIDE list (YYYY-MM)."
+          },
+          {
+            "name": "federation",
+            "type": "string",
+            "description": "FIDE federation code (mostly the IOC country code)."
+          },
+          {
+            "name": "federation_name",
+            "type": "string",
+            "description": "Federation name."
+          },
+          {
+            "name": "players",
+            "type": "integer",
+            "description": "Players on the standard rating list."
+          },
+          {
+            "name": "active_players",
+            "type": "integer",
+            "description": "Players FIDE counts as active (a rated game in the past year)."
+          },
+          {
+            "name": "women",
+            "type": "integer",
+            "description": "Women players."
+          },
+          {
+            "name": "grandmasters",
+            "type": "integer",
+            "description": "Players holding the Grandmaster title."
+          },
+          {
+            "name": "international_masters",
+            "type": "integer",
+            "description": "Players holding the International Master title."
+          },
+          {
+            "name": "woman_grandmasters",
+            "type": "integer",
+            "description": "Players holding the Woman Grandmaster title."
+          },
+          {
+            "name": "mean_rating_active",
+            "type": "integer",
+            "description": "Average standard rating of active players."
+          },
+          {
+            "name": "top_rating",
+            "type": "integer",
+            "description": "Highest standard rating among active players."
+          }
+        ],
+        "primaryKey": [
+          "month",
+          "federation"
+        ]
+      }
+    },
+    {
+      "name": "top-100-open",
+      "path": "data/top-100-open.csv",
+      "title": "Top 100 active players",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "string",
+            "description": "Month of the FIDE list (YYYY-MM)."
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank among active players."
+          },
+          {
+            "name": "fide_id",
+            "type": "string",
+            "description": "FIDE ID."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Player name as FIDE lists it (surname, given name)."
+          },
+          {
+            "name": "federation",
+            "type": "string",
+            "description": "FIDE federation code."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "FIDE title (GM, IM, WGM and so on)."
+          },
+          {
+            "name": "rating",
+            "type": "integer",
+            "description": "Standard rating."
+          },
+          {
+            "name": "games",
+            "type": "integer",
+            "description": "Rated games in the month."
+          }
+        ],
+        "primaryKey": [
+          "rank"
+        ]
+      }
+    },
+    {
+      "name": "top-100-women",
+      "path": "data/top-100-women.csv",
+      "title": "Top 100 active women players",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "fields": [
+          {
+            "name": "month",
+            "type": "string",
+            "description": "Month of the FIDE list (YYYY-MM)."
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank among active players."
+          },
+          {
+            "name": "fide_id",
+            "type": "string",
+            "description": "FIDE ID."
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Player name as FIDE lists it (surname, given name)."
+          },
+          {
+            "name": "federation",
+            "type": "string",
+            "description": "FIDE federation code."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "FIDE title (GM, IM, WGM and so on)."
+          },
+          {
+            "name": "rating",
+            "type": "integer",
+            "description": "Standard rating."
+          },
+          {
+            "name": "games",
+            "type": "integer",
+            "description": "Rated games in the month."
+          }
+        ],
+        "primaryKey": [
+          "rank"
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "federations",
+      "title": "India has the most rated chess players, ahead of Russia",
+      "description": "Players on FIDE's standard rating list, by federation, the 15 largest, December 2026.",
+      "resourceName": "federations",
+      "specType": "plot",
+      "spec": {
+        "height": 380,
+        "marginLeft": 110,
+        "x": {
+          "grid": true,
+          "label": "Rated players"
+        },
+        "y": {
+          "label": null
+        },
+        "marks": [
+          {
+            "type": "barX",
+            "x": "players",
+            "y": "federation_name",
+            "fill": "#111827",
+            "tip": true,
+            "sort": {
+              "y": "-x",
+              "limit": 15
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
