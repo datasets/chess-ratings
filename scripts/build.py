@@ -33,14 +33,16 @@ players = [parse(l) for l in lines if l.strip()]
 # Federation names: IOC codes from DataHub's country-codes, plus FIDE codes that are not IOC codes
 NAMES = {"ENG": "England", "SCO": "Scotland", "WLS": "Wales", "JCI": "Jersey", "GCI": "Guernsey", "IOM": "Isle of Man", "FAI": "Faroe Islands",
          "SGP": "Singapore", "MNE": "Montenegro", "LBN": "Lebanon", "KOS": "Kosovo", "SSD": "South Sudan", "MNC": "Monaco", "CUR": "Curaçao",
-         "NCL": "New Caledonia", "FID": "FIDE (no national federation)", "NON": "No federation"}
+         "NCL": "New Caledonia", "FID": "FIDE (no national federation)", "NON": "No federation",
+         # clearer than CLDR's short forms
+         "USA": "United States", "BIH": "Bosnia and Herzegovina", "COD": "DR Congo", "CGO": "Congo", "CIV": "Côte d'Ivoire"}
 with open(os.path.join(ROOT, "archive", "country-codes.csv"), newline="", encoding="utf-8") as f:
     for c in csv.DictReader(f):
         if c["IOC"] and c["IOC"] not in NAMES:
             NAMES[c["IOC"]] = c["CLDR display name"]
 assert len(players) > 400000, len(players)
 
-fed = defaultdict(lambda: {"players": 0, "active": 0, "women": 0, "gm": 0, "im": 0, "wgm": 0, "ratings": [], "top": 0})
+fed = defaultdict(lambda: {"players": 0, "active": 0, "women": 0, "gm": 0, "im": 0, "wgm": 0, "gm_active": 0, "ratings": [], "top": 0})
 for p in players:
     r = int(p[rating_col])
     active = "i" not in p["Flag"]
@@ -52,14 +54,15 @@ for p in players:
     s["im"] += p["Tit"] == "IM"
     s["wgm"] += p["Tit"] == "WGM" or p["WTit"] == "WGM"
     if active:
+        s["gm_active"] += p["Tit"] == "GM"
         s["ratings"].append(r)
         s["top"] = max(s["top"], r)
 
-cols = ["month", "federation", "federation_name", "players", "active_players", "women", "grandmasters", "international_masters", "woman_grandmasters", "mean_rating_active", "top_rating"]
+cols = ["month", "federation", "federation_name", "players", "active_players", "women", "grandmasters", "active_grandmasters", "international_masters", "woman_grandmasters", "mean_rating_active", "top_rating"]
 rows = []
 for code, s in sorted(fed.items(), key=lambda kv: -kv[1]["players"]):
     mean = round(sum(s["ratings"]) / len(s["ratings"])) if s["ratings"] else ""
-    rows.append([month, code, NAMES.get(code, ""), s["players"], s["active"], s["women"], s["gm"], s["im"], s["wgm"], mean, s["top"]])
+    rows.append([month, code, NAMES.get(code, ""), s["players"], s["active"], s["women"], s["gm"], s["gm_active"], s["im"], s["wgm"], mean, s["top"]])
 with open(os.path.join(D, "federations.csv"), "w", newline="") as f:
     w = csv.writer(f, lineterminator="\n")
     w.writerow(cols)

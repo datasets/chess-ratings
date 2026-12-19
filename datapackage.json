@@ -1,7 +1,7 @@
 {
   "name": "chess-ratings",
   "title": "FIDE Chess Ratings: Players by Country and Top 100",
-  "description": "India has more FIDE-rated chess players than any other country, about 59,000, ahead of Russia's 44,000, though Russia has the most grandmasters; only 1 rated player in 9 is a woman. Rated and active players, women, titled players and average rating for every chess federation, plus the top 100 open and women's lists, from FIDE's monthly standard rating list.",
+  "description": "India has more FIDE-rated chess players than any other country, about 59,000, ahead of Russia's 44,000, though Russia has the most grandmasters on the list; only 1 rated player in 9 is a woman. Rated and active players, women, titled players and average rating for every chess federation, plus the top 100 open and women's lists, from FIDE's monthly standard rating list.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -19,7 +19,7 @@
   "licenses": [
     {
       "name": "other-at",
-      "title": "No licence stated. Factual aggregates of FIDE's public standard rating list; credit FIDE (International Chess Federation).",
+      "title": "FIDE's site says \"All Rights Reserved. No part of this site may be reproduced ... without the written permission of FIDE.\" This dataset republishes only factual aggregates and the top 100 ratings, which are facts; credit FIDE (International Chess Federation).",
       "path": "https://ratings.fide.com/download_lists.phtml"
     }
   ],
@@ -105,6 +105,11 @@
             "description": "Players holding the Grandmaster title."
           },
           {
+            "name": "active_grandmasters",
+            "type": "integer",
+            "description": "Active players holding the Grandmaster title."
+          },
+          {
             "name": "international_masters",
             "type": "integer",
             "description": "Players holding the International Master title."
@@ -173,6 +178,11 @@
             "name": "grandmasters",
             "type": "integer",
             "description": "Players holding the Grandmaster title."
+          },
+          {
+            "name": "active_grandmasters",
+            "type": "integer",
+            "description": "Active players holding the Grandmaster title."
           },
           {
             "name": "international_masters",
